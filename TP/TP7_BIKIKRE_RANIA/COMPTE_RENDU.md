@@ -258,7 +258,7 @@ L'image est publiée uniquement lorsqu'un tag correspondant au motif `v*` est cr
 
 ## 8. Le rendu Git
 
-- Lien de la pull request : …
+- Lien de la pull request :https://github.com/rania-532/Maintai-TP7/pull/1
 - La CI est verte sur la pull request : oui 
 - Le tag `tp7` existe sur GitHub :  non
 - `git status` avant le commit : `.env`, `models/`, `logs/` ou `data/*.csv` apparaissaient-ils ?  non
