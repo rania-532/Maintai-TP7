@@ -10,8 +10,11 @@ HIGH_RISK = {"temperature_c": 85.0, "vibration_mm_s": 9.0, "load_pct": 95.0, "ru
 def test_health(client):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "model_loaded": True}
-
+    assert r.json() == {
+    "status": "ok",
+    "model_loaded": True,
+    "version": "0.5.2",
+}
 
 def test_predict_returns_probability(client):
     r = client.post("/v1/predict", json=VALID, headers=HEADERS)

@@ -68,11 +68,13 @@ async def log_requests(request: Request, call_next):
 
 router = APIRouter(prefix="/v1", dependencies=[Depends(require_api_key)])
 
-
 @app.get("/health", response_model=HealthOut)
 def health() -> HealthOut:
-    return HealthOut(status="ok", model_loaded=state.get("predictor") is not None)
-
+    return HealthOut(
+        status="ok",
+        model_loaded=state.get("predictor") is not None,
+        version=__version__,
+    )
 
 @app.get("/stats")
 def get_stats() -> dict:
